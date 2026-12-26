@@ -4,7 +4,7 @@
 BEGIN
   "<?xml version=""1.0"" encoding=""UTF-8"" standalone=""yes""?>\r\n"
   "<assembly xmlns=""urn:schemas-microsoft-com:asm.v1"" manifestVersion=""1.0"">\r\n"
-  "  <assemblyIdentity version=""1.2.0.0"" processorArchitecture=""amd64"" name=""Sukun.AmbientWallpaper"" type=""win32""/>\r\n"
+  "  <assemblyIdentity version=""1.0.0.0"" processorArchitecture=""amd64"" name=""Sukun.AmbientWallpaper"" type=""win32""/>\r\n"
   "  <description>Sukun — Quranic Ambient Wallpaper Engine</description>\r\n"
   "  <trustInfo xmlns=""urn:schemas-microsoft-com:asm.v3"">\r\n"
   "    <security><requestedPrivileges><requestedExecutionLevel level=""asInvoker"" uiAccess=""false""/></requestedPrivileges></security>\r\n"
