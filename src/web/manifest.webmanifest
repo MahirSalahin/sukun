@@ -1,0 +1,12 @@
+{
+  "name": "Sukun",
+  "short_name": "Sukun",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
+  "icons": [
+    { "src": "../../assets/icons/icon-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "../../assets/icons/icon-64.png", "sizes": "64x64", "type": "image/png" }
+  ]
+}

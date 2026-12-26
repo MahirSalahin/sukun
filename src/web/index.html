@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="application-name" content="Sukun" />
+  <meta name="theme-color" content="#0a0c10" />
+  <title>Sukun</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/icon-64.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="../../assets/icons/icon-256.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <div class="shell">
+    <!-- Minimal Header with Chosen Mark 3 (Open Pages / Seen + Sukun Ring) -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="11.8" r="3.5" stroke="#d6bb86" stroke-width="2.5" fill="none"></circle>
+            <path d="M 3.8 23.2 C 7.0 23.2, 8.4 18.8, 11.6 18.8 C 14.8 18.8, 15.4 23.2, 18 23.2 C 20.6 23.2, 21.2 18.8, 24.4 18.8 C 27.6 18.8, 29.0 23.2, 32.2 23.2" stroke="#f4f1ea" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+          </svg>
+        </div>
+        <span class="brand-name">Sukun</span>
+      </div>
+
+      <nav class="nav-pills" aria-label="Views">
+        <button type="button" class="nav-pill active" id="navStudioBtn">Studio</button>
+        <button type="button" class="nav-pill" id="navAyatBtn">Ayat</button>
+        <button type="button" class="nav-pill" id="navSetupBtn">Setup</button>
+      </nav>
+
+      <div class="actions">
+        <button type="button" class="btn" id="nextVerseBtn" title="Next verse in rotation">
+          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          Next
+        </button>
+        <button type="button" class="btn btn-gold" id="openSaverBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Screen Saver
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Grid -->
+    <main class="layout">
+      <!-- Single Uncluttered 16:9 Stage -->
+      <section class="stage-card">
+        <div class="stage-bar">
+          <div class="seg-bar" role="tablist">
+            <button type="button" class="seg-btn active" id="surfDesktopBtn">Desktop</button>
+            <button type="button" class="seg-btn" id="surfLockBtn">Lock Screen</button>
+          </div>
+
+          <div class="stage-tools">
+            <label class="frame-check">
+              <input type="checkbox" id="osChromeToggle" checked />
+              Windows UI
+            </label>
+            <button type="button" class="btn" id="exportPngBtn">Save PNG</button>
+          </div>
+        </div>
+
+        <div class="viewport">
+          <canvas id="mainCanvas" width="1920" height="1080"></canvas>
+
+          <!-- Windows 11 Desktop Chrome with Mark 3 Sukun Icon in Taskbar & System Tray -->
+          <div class="os-layer" id="desktopChrome">
+            <div class="win-icons">
+              <div class="win-icon">
+                <div class="win-icon-box"></div>
+                <span>This PC</span>
+              </div>
+              <div class="win-icon">
+                <div class="win-icon-box"></div>
+                <span>Files</span>
+              </div>
+            </div>
+
+            <div class="win-taskbar">
+              <div style="width: 64px;"></div>
+              <div class="tb-apps">
+                <div class="tb-app win-start" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor">
+                    <rect x="1" y="1" width="6.2" height="6.2" rx="1"></rect>
+                    <rect x="8.8" y="1" width="6.2" height="6.2" rx="1"></rect>
+                    <rect x="1" y="8.8" width="6.2" height="6.2" rx="1"></rect>
+                    <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1"></rect>
+                  </svg>
+                </div>
+                <div class="tb-app sukun-active" title="Sukun">
+                  <svg width="15" height="15" viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="11.8" r="3.8" stroke="#d6bb86" stroke-width="2.8" fill="none"></circle>
+                    <path d="M 3.8 23.4 C 7.0 23.4, 8.4 18.8, 11.6 18.8 C 14.8 18.8, 15.4 23.4, 18 23.4 C 20.6 23.4, 21.2 18.8, 24.4 18.8 C 27.6 18.8, 29.0 23.4, 32.2 23.4" stroke="#f4f1ea" stroke-width="2.8" stroke-linecap="round" fill="none"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="tb-tray">
+                <svg width="12" height="12" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="11.8" r="4" stroke="#d6bb86" stroke-width="3" fill="none"></circle>
+                  <path d="M 3.8 23.4 C 7.0 23.4, 8.4 18.8, 11.6 18.8 C 14.8 18.8, 15.4 23.4, 18 23.4 C 20.6 23.4, 21.2 18.8, 24.4 18.8 C 27.6 18.8, 29.0 23.4, 32.2 23.4" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round" fill="none"></path>
+                </svg>
+                <span id="trayTimeText">6:50 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Windows 11 Lock Screen Clock Overlay -->
+          <div class="os-layer hidden" id="lockChrome">
+            <div class="win-lock-clock">
+              <div class="win-lock-time" id="lockTimeText">18:50</div>
+              <div class="win-lock-date" id="lockDateText">Saturday, December 26</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-caption">
+          <span class="caption-ref">
+            <strong id="captionSurahText">Surah Ar-Ra'd · 13:28</strong>
+            <span id="captionThemeText">· Peace</span>
+          </span>
+          <div class="stage-caption-actions">
+            <button type="button" class="icon-star-btn" id="stageRotBtn" title="Include in custom rotation set">↻ Rotate</button>
+            <button type="button" class="icon-star-btn" id="stageFavBtn">☆ Save</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Studio | Ayat | Setup -->
+      <aside>
+        <!-- PANEL 1: STUDIO -->
+        <div class="side-card" id="panelStudio">
+          <!-- Rotation Source: Themes vs Custom Selected Set -->
+          <div>
+            <div class="group-label"><span>Rotation</span></div>
+            <div class="seg-full" style="margin-bottom: 10px;">
+              <button type="button" class="seg-choice active" data-rmode="themes">By Themes</button>
+              <button type="button" class="seg-choice" data-rmode="set" id="rotModeSetBtn">Selected (3)</button>
+            </div>
+
+            <div class="themes-grid" id="themesGrid"></div>
+
+            <div class="rot-set-summary hidden-el" id="rotSetSummaryBox">
+              <span id="rotSetSummaryLabel">3 ayat in rotation</span>
+              <button type="button" class="text-link-btn" id="editRotSetBtn">Choose Ayat →</button>
+            </div>
+          </div>
+
+          <!-- Backdrop + Custom Gradient Color Picker -->
+          <div>
+            <div class="group-label"><span>Backdrop</span></div>
+            <div class="seg-full">
+              <button type="button" class="seg-choice active" data-vmode="photo">Photos</button>
+              <button type="button" class="seg-choice" data-vmode="gradient">Gradients</button>
+            </div>
+
+            <div class="grad-picker-wrap hidden-el" id="gradColorBar">
+              <div class="grad-swatches">
+                <button type="button" class="g-swatch active" data-gpreset="auto" title="Match theme automatically" style="background: conic-gradient(#1d334a, #2f2640, #1d382d, #332c47, #1d334a);"></button>
+                <button type="button" class="g-swatch" data-gpreset="obsidian" title="Obsidian Night" style="background: linear-gradient(135deg, #0b0e14, #222b3b);"></button>
+                <button type="button" class="g-swatch" data-gpreset="emerald" title="Deep Forest" style="background: linear-gradient(135deg, #0b1f1a, #264a3b);"></button>
+                <button type="button" class="g-swatch" data-gpreset="twilight" title="Warm Dusk" style="background: linear-gradient(135deg, #1b162e, #5e3f4d);"></button>
+                <button type="button" class="g-swatch" data-gpreset="ocean" title="Abyssal Teal" style="background: linear-gradient(135deg, #091a24, #1f4c5c);"></button>
+                <button type="button" class="g-swatch" data-gpreset="sand" title="Desert Umber" style="background: linear-gradient(135deg, #1a1511, #4a3928);"></button>
+              </div>
+              <div class="custom-color-pair" title="Custom gradient colors">
+                <input type="color" class="color-well" id="gradCustomColorA" value="#101a29" aria-label="Gradient start color" />
+                <input type="color" class="color-well" id="gradCustomColorB" value="#2e4558" aria-label="Gradient end color" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Script Mode -->
+          <div>
+            <div class="group-label"><span>Script</span></div>
+            <div class="seg-full three">
+              <button type="button" class="seg-choice active" data-smode="both">Both</button>
+              <button type="button" class="seg-choice" data-smode="english">English</button>
+              <button type="button" class="seg-choice" data-smode="arabic">Arabic</button>
+            </div>
+          </div>
+
+          <!-- Typography Size, Dimming, Customizable Frequency & Screen Saver -->
+          <div class="rows">
+            <div class="row">
+              <span class="row-name">Font Size <span class="val-tag" id="fontScaleReadout">100%</span></span>
+              <input type="range" class="minimal-range" id="fontScaleSlider" min="70" max="140" step="5" value="100" aria-label="Font size scale" />
+            </div>
+
+            <div class="row">
+              <span class="row-name">Dimming</span>
+              <input type="range" class="minimal-range" id="scrimSlider" min="-14" max="24" value="0" aria-label="Backdrop dimming" />
+            </div>
+
+            <div class="row">
+              <span class="row-name">Frequency</span>
+              <select class="minimal-select schedule-sel" aria-label="Refresh schedule">
+                <option value="morning">Daily Time</option>
+                <option value="hourly">Every Hour</option>
+                <option value="four_hours">Every 4 Hours</option>
+                <option value="custom">Custom Interval</option>
+                <option value="manual">Manual</option>
+              </select>
+            </div>
+
+            <div class="freq-subrow hidden-el" id="studioCustomIntervalRow">
+              <span style="font-size: 11.5px; color: var(--text-dim);">Every</span>
+              <input type="number" class="num-input freq-val-input" min="1" max="999" value="30" aria-label="Custom interval amount" />
+              <select class="minimal-select freq-unit-sel" aria-label="Custom interval unit">
+                <option value="sec">sec</option>
+                <option value="min">min</option>
+                <option value="hr">hours</option>
+                <option value="day">days</option>
+              </select>
+            </div>
+
+            <div class="freq-subrow" id="studioDailyTimeRow">
+              <span style="font-size: 11.5px; color: var(--text-dim);">At</span>
+              <input type="time" class="time-input daily-time-input" value="06:00" aria-label="Daily rotation time" />
+            </div>
+
+            <div class="row">
+              <span class="row-name">Screen Saver</span>
+              <select class="minimal-select idle-sel" aria-label="Idle screen saver timer">
+                <option value="0.1667">10s Preview</option>
+                <option value="1">1 min</option>
+                <option value="3">3 min</option>
+                <option value="5">5 min</option>
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="0">Off</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: AYAT VAULT + SEARCH + ROTATION SET + ADD CUSTOM AYAH -->
+        <div class="side-card hidden-el" id="panelAyat">
+          <div class="vault-top">
+            <span class="vault-count" id="ayatCountLabel">42 Ayat</span>
+            <button type="button" class="btn btn-gold" id="toggleComposerBtn">+ Add Ayah</button>
+          </div>
+
+          <!-- Collapsible Add Custom Ayah Composer -->
+          <div class="composer-box hidden-el" id="customAyahComposer">
+            <div class="composer-row">
+              <input type="text" class="text-field" id="customRefInput" placeholder="Surah · Ayah (e.g. 67:1)" />
+              <select class="minimal-select" id="customThemeSelect" aria-label="Custom ayah theme">
+                <option value="peace">Peace</option>
+                <option value="patience">Patience</option>
+                <option value="gratitude">Gratitude</option>
+                <option value="guidance">Guidance</option>
+                <option value="trust">Trust</option>
+                <option value="hope">Hope</option>
+              </select>
+            </div>
+            <textarea class="text-field arabic-input" id="customArabicInput" rows="2" placeholder="اكتب الآية هنا (اختياري)"></textarea>
+            <textarea class="text-field" id="customEnglishInput" rows="2" placeholder="Translation or reflection..."></textarea>
+            <div class="composer-actions">
+              <button type="button" class="btn" id="cancelCustomAyahBtn">Cancel</button>
+              <button type="button" class="btn btn-solid-gold" id="saveCustomAyahBtn">Add &amp; Apply</button>
+            </div>
+          </div>
+
+          <!-- Instant Search Bar -->
+          <div class="search-box">
+            <svg class="search-icon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" id="ayahSearchInput" placeholder="Search surah, ayah, or word..." aria-label="Search ayat" />
+            <button type="button" class="search-clear hidden-el" id="clearSearchBtn" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="filter-row-wrap">
+            <div class="filter-chips" id="vaultFilters"></div>
+            <button type="button" class="text-link-btn hidden-el" id="clearRotSetBtn">Clear Set</button>
+          </div>
+
+          <div class="ayat-scroll" id="ayatList"></div>
+        </div>
+
+        <!-- PANEL 3: MINIMAL WINDOWS SETUP -->
+        <div class="side-card hidden-el" id="panelSetup">
+          <div class="group-label"><span>Windows Sync</span></div>
+          <div class="rows">
+            <div class="row">
+              <span class="row-name">Desktop Wallpaper</span>
+              <label class="switch">
+                <input type="checkbox" id="chkDesktopSync" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="row">
+              <span class="row-name">Lock Screen</span>
+              <label class="switch">
+                <input type="checkbox" id="chkLockSync" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="row">
+              <span class="row-name">Start at Login</span>
+              <label class="switch">
+                <input type="checkbox" id="chkStartupSync" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="row">
+              <span class="row-name">Idle Screen Saver</span>
+              <select class="minimal-select idle-sel" aria-label="Setup idle timeout">
+                <option value="0.1667">10s Preview</option>
+                <option value="1">1 min</option>
+                <option value="3">3 min</option>
+                <option value="5">5 min</option>
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="0">Off</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <span class="row-name">Frequency</span>
+              <select class="minimal-select schedule-sel" aria-label="Setup schedule">
+                <option value="morning">Daily Time</option>
+                <option value="hourly">Every Hour</option>
+                <option value="four_hours">Every 4 Hours</option>
+                <option value="custom">Custom Interval</option>
+                <option value="manual">Manual</option>
+              </select>
+            </div>
+
+            <div class="freq-subrow hidden-el" id="setupCustomIntervalRow">
+              <span style="font-size: 11.5px; color: var(--text-dim);">Every</span>
+              <input type="number" class="num-input freq-val-input" min="1" max="999" value="30" aria-label="Setup interval amount" />
+              <select class="minimal-select freq-unit-sel" aria-label="Setup interval unit">
+                <option value="sec">sec</option>
+                <option value="min">min</option>
+                <option value="hr">hours</option>
+                <option value="day">days</option>
+              </select>
+            </div>
+
+            <div class="freq-subrow" id="setupDailyTimeRow">
+              <span style="font-size: 11.5px; color: var(--text-dim);">At</span>
+              <input type="time" class="time-input daily-time-input" value="06:00" aria-label="Setup daily rotation time" />
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Fullscreen Borderless 60fps Ambient Screen Saver -->
+  <div class="screensaver" id="screensaverOverlay" role="dialog" aria-label="Sukun Screen Saver">
+    <div class="ss-bg" id="ssBg"></div>
+    <div class="ss-scrim"></div>
+    <canvas class="ss-motes" id="ssMotesCanvas"></canvas>
+    <div class="ss-center">
+      <div class="ss-mark" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="11.8" r="3.5" stroke="#d6bb86" stroke-width="2.3" fill="none"></circle>
+          <path d="M 3.8 23.2 C 7.0 23.2, 8.4 18.8, 11.6 18.8 C 14.8 18.8, 15.4 23.2, 18 23.2 C 20.6 23.2, 21.2 18.8, 24.4 18.8 C 27.6 18.8, 29.0 23.2, 32.2 23.2" stroke="#d6bb86" stroke-width="2.3" stroke-linecap="round" fill="none"></path>
+        </svg>
+      </div>
+      <div class="ss-arabic" id="ssArabic"></div>
+      <div class="ss-english" id="ssEnglish"></div>
+      <div class="ss-ref" id="ssRef"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite">
+    <span id="toastMsgText"></span>
+    <button type="button" class="toast-undo-btn hidden-el" id="toastUndoBtn">Undo</button>
+  </div>
+  <script src="./data/verses.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
